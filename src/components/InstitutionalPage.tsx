@@ -1,16 +1,18 @@
 import { Link } from "@tanstack/react-router";
+import { useState } from "react";
 import { ArrowLeft, ArrowRight, Music2, Trophy, HeartHandshake, Users, CalendarDays, Images, Landmark } from "lucide-react";
 
-const nav=[["Início","/"],["Quem somos","/quem-somos"],["Cultura","/cultura"],["Esporte","/esporte"],["Diretoria","/diretoria"],["Eventos","/eventos"],["Galeria","/galeria"]];
+const nav=[["Início","/"],["Quem somos","/quem-somos"],["Cultura","/cultura"],["Esporte","/esporte"],["Diretoria","/diretoria"],["Eventos","/eventos"],["Galeria","/galeria"]] as const;
 const icons={cultura:Music2,esporte:Trophy,social:HeartHandshake,diretoria:Users,eventos:CalendarDays,galeria:Images,quem:Landmark};
 
 export function InstitutionalPage({number,eyebrow,title,highlight,intro,paragraphs,items=[],note,kind="quem"}:{
  number:string;eyebrow:string;title:string;highlight:string;intro:string;paragraphs:string[];items?:{title:string;description:string}[];note?:string;kind?:keyof typeof icons;
 }) {
  const Icon=icons[kind];
+ const [menuOpen,setMenuOpen]=useState(false);
  return <main className="iceco-site subpage">
   <header className="site-header"><Link className="brand" to="/"><span className="brand-mark">I</span><span><b>I.C.E.C.O.</b><small>Instituto Cultural e Esportivo<br/>de Cidade Ocidental</small></span></Link>
-   <nav className="nav-links">{nav.map(([label,to])=><Link key={to} to={to}>{label}</Link>)}</nav><a className="header-cta" href="/#contato">Faça parte <ArrowRight size={16}/></a>
+   <button className="menu-toggle" onClick={()=>setMenuOpen(!menuOpen)} aria-label="Abrir menu">{menuOpen ? "Fechar" : "Menu"}</button><nav className={menuOpen ? "nav-links open" : "nav-links"}>{nav.map(([label,to])=><Link key={to} to={to} onClick={()=>setMenuOpen(false)}>{label}</Link>)}</nav><a className="header-cta" href="/#contato">Faça parte <ArrowRight size={16}/></a>
   </header>
   <section className="subpage-hero"><span className="eyebrow light">{eyebrow}</span><div className="subpage-icon"><Icon size={36}/></div><h1>{title}<br/><em>{highlight}</em></h1><p>{intro}</p><Link className="btn btn-gold" to="/">Voltar ao início <ArrowLeft size={17}/></Link></section>
   <section className="section subpage-content"><div className="section-label"><span>{number}</span> I.C.E.C.O. · CIDADE OCIDENTAL</div><div className="subpage-copy"><div><h2>Nosso compromisso<br/>com <em>{highlight.toLowerCase()}</em>.</h2></div><div className="body-copy">{paragraphs.map((p,i)=><p key={i}>{p}</p>)}</div></div>
