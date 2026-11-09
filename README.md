@@ -1,24 +1,42 @@
-# ICECO Ocidental
+# I.C.E.C.O. — Instituto Cultural e Esportivo de Cidade Ocidental
 
-oi
+Site institucional do Instituto Cultural e Esportivo de Cidade Ocidental (GO), organização fundada em 22 de abril de 2016.
 
-This project was built with [Lovable](https://lovable.dev).
+## Sobre o projeto
 
-## Build with Lovable
+O site apresenta a história e as frentes de atuação do I.C.E.C.O.:
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/0e4b43ce-14b2-458c-94a1-9bf87c0927f5).
+- Cultura, música e Fanfarra Jorge Amado
+- Esporte e lazer
+- Desenvolvimento social, educação e cidadania
+- Diretoria, eventos e registros da comunidade
+- Canais de contato e participação
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+## Tecnologias
 
-## Development
+- React 19
+- TanStack Start e TanStack Router
+- TypeScript
+- Vite
+- Tailwind CSS 4
+- Lucide React
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## Desenvolvimento local
+
+Requer Node.js e npm.
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+npm install
 npm run dev
 ```
+
+Para gerar a versão de produção:
+
+```sh
+npm run build
+npm run preview
+```
+
+## Observações sobre os materiais de origem
+
+A reconstrução utiliza as informações textuais disponíveis no pacote de origem. O ZIP fornecido contém manifestos de imagens e vídeo, mas não inclui os arquivos binários correspondentes; por isso, a galeria e os espaços visuais ainda precisam receber os arquivos originais para reproduzir integralmente as fotografias, o logotipo e o vídeo.
