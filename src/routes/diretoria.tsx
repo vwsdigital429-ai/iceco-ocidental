@@ -1,3 +1,33 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { InstitutionalPage } from "../components/InstitutionalPage";
-export const Route=createFileRoute("/diretoria")({component:()=> <InstitutionalPage number="04" eyebrow="GESTÃO E COMPROMISSO" title="Pessoas que fazem" highlight="a diferença" kind="diretoria" intro="A trajetória do I.C.E.C.O. é construída pelo trabalho coletivo de pessoas comprometidas com a missão do Instituto." paragraphs={["A diretoria é parte fundamental da organização institucional, contribuindo para orientar ações, fortalecer parcerias e manter o compromisso com a comunidade de Cidade Ocidental.","A governança do Instituto deve ser apresentada com transparência e com informações atualizadas sobre seus representantes e funções.","Os nomes, cargos, biografias e fotografias dos integrantes não foram incluídos no pacote de arquivos que recebemos para esta reconstrução. Preferimos não publicar nomes ou cargos sem confirmação oficial."]} items={[{title:"Transparência",description:"Informações institucionais claras e atualizadas para a comunidade."},{title:"Responsabilidade",description:"Compromisso com a missão e com a boa condução das atividades."},{title:"Participação",description:"Diálogo e cooperação para fortalecer as ações do Instituto."}]} note="Para publicar a composição oficial da diretoria, precisamos receber a relação atualizada de nomes, cargos e fotos autorizadas."/>});
+
+const board = [
+  { title: "Presidência", description: "Representação institucional e coordenação geral." },
+  { title: "Vice-presidência", description: "Apoio à presidência e integração das áreas." },
+  { title: "Secretaria-geral", description: "Organização documental, atas e comunicação institucional." },
+  { title: "Diretoria financeira", description: "Planejamento, acompanhamento financeiro e prestação de contas." },
+  { title: "Diretoria de cultura", description: "Planejamento e acompanhamento dos projetos culturais." },
+  { title: "Diretoria de esporte", description: "Coordenação das iniciativas e atividades esportivas." },
+  { title: "Diretoria social", description: "Articulação de ações sociais e comunitárias." },
+  { title: "Diretoria de projetos e parcerias", description: "Desenvolvimento de projetos e relacionamento com parceiros." },
+];
+
+export const Route = createFileRoute("/diretoria")({
+  component: () => (
+    <InstitutionalPage
+      number="04"
+      eyebrow="GESTÃO E COMPROMISSO"
+      title="Diretoria"
+      highlight="institucional"
+      kind="diretoria"
+      intro="Uma equipe de oito integrantes dedicada à gestão, à transparência e ao fortalecimento das ações do I.C.E.C.O. em Cidade Ocidental."
+      paragraphs={[
+        "A diretoria é responsável por orientar o Instituto, apoiar suas equipes e zelar pelo cumprimento de sua missão cultural, esportiva e social.",
+        "A estrutura abaixo apresenta oito áreas de atuação para uma apresentação institucional clara e profissional. A nomenclatura dos cargos deve ser conferida com o estatuto e com a composição oficialmente eleita.",
+        "Os nomes e as fotografias dos representantes serão publicados após o envio e a validação das informações oficiais. Assim, evitamos atribuir cargos ou identidades sem confirmação.",
+      ]}
+      items={board}
+      note="Estrutura de oito posições apresentada como modelo organizacional. Envie os nomes, cargos oficiais e fotos autorizadas para personalizarmos os oito perfis."
+    />
+  ),
+});
