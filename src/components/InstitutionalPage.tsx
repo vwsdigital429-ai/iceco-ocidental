@@ -1,3 +1,4 @@
+import logo from "@/assets/iceco-logo.png.asset.json";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowLeft, ArrowRight, Music2, Trophy, HeartHandshake, Users, CalendarDays, Images, Landmark } from "lucide-react";
@@ -11,7 +12,7 @@ export function InstitutionalPage({number,eyebrow,title,highlight,intro,paragrap
  const Icon=icons[kind];
  const [menuOpen,setMenuOpen]=useState(false);
  return <main className="iceco-site subpage">
-  <header className="site-header"><Link className="brand" to="/"><span className="brand-mark">I</span><span><b>I.C.E.C.O.</b><small>Instituto Cultural e Esportivo<br/>de Cidade Ocidental</small></span></Link>
+  <header className="site-header"><Link className="brand" to="/"><img className="brand-logo" src={logo.url} alt="Logo I.C.E.C.O." /><span><b>I.C.E.C.O.</b><small>Instituto Cultural e Esportivo<br/>de Cidade Ocidental</small></span></Link>
    <button className="menu-toggle" onClick={()=>setMenuOpen(!menuOpen)} aria-label="Abrir menu">{menuOpen ? "Fechar" : "Menu"}</button><nav className={menuOpen ? "nav-links open" : "nav-links"}>{nav.map(([label,to])=><Link key={to} to={to} onClick={()=>setMenuOpen(false)}>{label}</Link>)}</nav><a className="header-cta" href="/#contato">Faça parte <ArrowRight size={16}/></a>
   </header>
   <section className="subpage-hero"><span className="eyebrow light">{eyebrow}</span><div className="subpage-icon"><Icon size={36}/></div><h1>{title}<br/><em>{highlight}</em></h1><p>{intro}</p><Link className="btn btn-gold" to="/">Voltar ao início <ArrowLeft size={17}/></Link></section>
@@ -19,6 +20,6 @@ export function InstitutionalPage({number,eyebrow,title,highlight,intro,paragrap
   {items.length>0&&<div className="subpage-cards">{items.map((item,i)=><article className="subpage-card" key={item.title}><span>0{i+1}</span><h3>{item.title}</h3><p>{item.description}</p></article>)}</div>}
   {note&&<div className="subpage-note"><Icon/><p>{note}</p></div>}
   </section>
-  <footer className="footer"><Link className="brand footer-brand" to="/"><span className="brand-mark">I</span><span><b>I.C.E.C.O.</b><small>Instituto Cultural e Esportivo<br/>de Cidade Ocidental</small></span></Link><p>Cultura, esporte e cidadania transformando vidas.</p><a href="/#contato">Entre em contato →</a></footer>
+  <footer className="footer"><Link className="brand footer-brand" to="/"><img className="brand-logo" src={logo.url} alt="Logo I.C.E.C.O." /><span><b>I.C.E.C.O.</b><small>Instituto Cultural e Esportivo<br/>de Cidade Ocidental</small></span></Link><p>Cultura, esporte e cidadania transformando vidas.</p><a href="/#contato">Entre em contato →</a></footer>
  </main>;
 }

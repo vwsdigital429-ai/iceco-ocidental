@@ -49,3 +49,4 @@
 @media(max-width:700px){.subpage-hero{min-height:450px;padding:75px 7vw}.subpage-hero h1{font-size:52px}.subpage-hero:after{right:-220px;top:20%}.subpage-copy{grid-template-columns:1fr;gap:18px}.subpage-cards{grid-template-columns:1fr}.subpage-card{min-height:0}.subpage .nav-links{display:none}}
 
 @media(max-width:700px){.subpage .nav-links.open{display:flex}}
+.brand-logo{width:46px;height:46px;object-fit:contain;border-radius:8px;background:#fff;padding:3px}

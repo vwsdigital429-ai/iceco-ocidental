@@ -1,3 +1,4 @@
+import logo from "@/assets/iceco-logo.png.asset.json";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowRight, Menu, X, Music2, Trophy, Users, HeartHandshake, CalendarDays, Instagram, MapPin, Mail , ChevronRight } from "lucide-react";
@@ -13,7 +14,7 @@ function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   return <main className="iceco-site">
     <header className="site-header">
-      <a className="brand" href="#inicio" aria-label="I.C.E.C.O. início"><span className="brand-mark">I</span><span><b>I.C.E.C.O.</b><small>Instituto Cultural e Esportivo<br/>de Cidade Ocidental</small></span></a>
+      <a className="brand" href="#inicio" aria-label="I.C.E.C.O. início"><img className="brand-logo" src={logo.url} alt="Logo I.C.E.C.O." /><span><b>I.C.E.C.O.</b><small>Instituto Cultural e Esportivo<br/>de Cidade Ocidental</small></span></a>
       <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Abrir menu">{menuOpen ? <X/> : <Menu/>}</button>
       <nav className={menuOpen ? "nav-links open" : "nav-links"}>{nav.map(([label,href])=><a key={href} href={href} onClick={()=>setMenuOpen(false)}>{label}</a>)}</nav>
       <a className="header-cta" href="#contato">Faça parte <ArrowRight size={16}/></a>
@@ -49,6 +50,6 @@ function Home() {
 
     <section className="contact section" id="contato"><div className="contact-copy"><div className="section-label"><span>06</span> CAMINHE COM A GENTE</div><h2>Faça parte<br/>dessa <em>história</em>.</h2><p>Seja voluntário, participe das atividades ou entre em contato para conhecer as formas de apoiar o I.C.E.C.O.</p></div><div className="contact-card"><h3>Vamos conversar?</h3><a href="#quem-somos"><Mail/> Canal de e-mail oficial a confirmar</a><a href="#contato"><Instagram/> Perfil oficial nas redes a confirmar</a><span><MapPin/> Cidade Ocidental — GO</span><a className="btn btn-gold" href="#quem-somos">Quero fazer parte <ArrowRight size={17}/></a></div></section>
 
-    <footer className="footer"><a className="brand footer-brand" href="#inicio"><span className="brand-mark">I</span><span><b>I.C.E.C.O.</b><small>Instituto Cultural e Esportivo<br/>de Cidade Ocidental</small></span></a><p>Cultura, esporte e cidadania transformando vidas.</p><span>© 2026 I.C.E.C.O. · Cidade Ocidental, GO</span><a href="#inicio">Voltar ao topo ↑</a></footer>
+    <footer className="footer"><a className="brand footer-brand" href="#inicio"><img className="brand-logo" src={logo.url} alt="Logo I.C.E.C.O." /><span><b>I.C.E.C.O.</b><small>Instituto Cultural e Esportivo<br/>de Cidade Ocidental</small></span></a><p>Cultura, esporte e cidadania transformando vidas.</p><span>© 2026 I.C.E.C.O. · Cidade Ocidental, GO</span><a href="#inicio">Voltar ao topo ↑</a></footer>
   </main>;
 }
