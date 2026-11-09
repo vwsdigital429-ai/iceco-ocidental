@@ -7,7 +7,7 @@ export const Route = createFileRoute("/")({ component: Home });
 
 const nav = [
   ["Início", "#inicio"], ["Quem somos", "#quem-somos"], ["Cultura", "#cultura"],
-  ["Esporte", "#esporte"], ["Diretoria", "#diretoria"], ["Eventos", "#eventos"], ["Galeria", "#galeria"]
+  ["Esporte", "#esporte"], ["Diretoria", "/diretoria"], ["Eventos", "#eventos"], ["Galeria", "#galeria"]
 ];
 
 function Home() {
@@ -42,7 +42,7 @@ function Home() {
 
     <section className="quote-band"><div className="quote-mark">“</div><blockquote>Acreditamos no poder da cultura e do esporte para abrir caminhos, aproximar pessoas e construir um futuro com mais oportunidades.</blockquote><span>INSTITUTO CULTURAL E ESPORTIVO DE CIDADE OCIDENTAL</span></section>
 
-    <section className="board section" id="diretoria"><div className="section-label"><span>03</span> QUEM FAZ ACONTECER</div><div className="section-heading"><h2>Uma equipe com<br/><em>compromisso</em>.</h2><p>Uma história construída coletivamente por pessoas que acreditam no potencial da nossa comunidade.</p></div><div className="board-panel"><Users size={34}/><div><h3>Diretoria I.C.E.C.O.</h3><p>Conheça as pessoas que dedicam seu trabalho à missão do Instituto. A relação completa de membros e seus perfis está no material institucional de origem.</p></div><a href="#contato" aria-label="Fale com a diretoria"><ArrowRight/></a></div></section>
+    <section className="board section" id="diretoria"><div className="section-label"><span>03</span> QUEM FAZ ACONTECER</div><div className="section-heading"><h2>Uma equipe com<br/><em>compromisso</em>.</h2><p>Uma história construída coletivamente por pessoas que acreditam no potencial da nossa comunidade.</p></div><div className="board-panel"><Users size={34}/><div><h3>Diretoria I.C.E.C.O.</h3><p>Conheça as pessoas que dedicam seu trabalho à missão do Instituto. A relação completa de membros e seus perfis está no material institucional de origem.</p></div><a href="/diretoria" aria-label="Conheça a diretoria"><ArrowRight/></a></div></section>
 
     <section className="events section" id="eventos"><div className="section-label"><span>04</span> ACONTECE NO I.C.E.C.O.</div><div className="section-heading"><h2>Encontros que viram<br/><em>memórias</em>.</h2><p>Apresentações, festivais, atividades esportivas, oficinas e ações que movimentam Cidade Ocidental.</p></div><div className="event-feature"><div className="event-art"><CalendarDays size={54}/><span>AGENDA I.C.E.C.O.</span></div><div className="event-info"><span className="eyebrow">CULTURA · ESPORTE · COMUNIDADE</span><h3>Uma cidade em movimento.</h3><p>Acompanhe as iniciativas, participe das atividades e fique por dentro da programação do Instituto.</p><a className="btn btn-dark" href="#contato">Consulte a programação <ArrowRight size={17}/></a></div></div></section>
 
