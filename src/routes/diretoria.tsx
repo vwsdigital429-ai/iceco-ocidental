@@ -3,7 +3,7 @@ import { InstitutionalPage } from "../components/InstitutionalPage";
 import presidenciaPhoto from "@/assets/presidencia-retrato.jpg.asset.json";
 
 const board = [
-  { title: "Presidência", description: "Representação institucional e coordenação geral.", image: presidenciaPhoto.url },
+  { title: "Presidência", name: "Rodrigo de Lima Silva", description: "Educador e músico com 24 anos de atuação em bandas e fanfarras em Cidade Ocidental e região. É graduado em Música, Pedagogia e História, especialista em Gestão e Orientação Educacional, Docência no Ensino Superior e Ensino Coletivo em Música, e cursa o mestrado Prof-Arte na UnB. Foi diretor municipal de Cultura (2015–2016), vice-presidente da Federação Goiana de Bandas e Fanfarras e coordenador regional da Associação Goiana de Bandas e Fanfarras (2017–2019). Como regente, conduziu grupos a títulos estaduais, nacionais e brasileiros, além de produzir projetos e eventos culturais.", image: presidenciaPhoto.url },
   { title: "Vice-presidência", description: "Apoio à presidência e integração das áreas." },
   { title: "Secretaria-geral", description: "Organização documental, atas e comunicação institucional." },
   { title: "Diretoria financeira", description: "Planejamento, acompanhamento financeiro e prestação de contas." },
@@ -25,10 +25,10 @@ export const Route = createFileRoute("/diretoria")({
       paragraphs={[
         "A diretoria é responsável por orientar o Instituto, apoiar suas equipes e zelar pelo cumprimento de sua missão cultural, esportiva e social.",
         "A estrutura abaixo apresenta oito áreas de atuação para uma apresentação institucional clara e profissional. A nomenclatura dos cargos deve ser conferida com o estatuto e com a composição oficialmente eleita.",
-        "Os nomes e as fotografias dos representantes serão publicados após o envio e a validação das informações oficiais. Assim, evitamos atribuir cargos ou identidades sem confirmação.",
+        "A presidência é apresentada com o perfil de Rodrigo de Lima Silva, com base no currículo cultural encaminhado. Os demais integrantes serão identificados após o recebimento e a confirmação dos nomes e cargos oficiais.",
       ]}
       items={board}
-      note="Estrutura de oito posições apresentada como modelo organizacional. Envie os nomes, cargos oficiais e fotos autorizadas para personalizarmos os oito perfis."
+      note="Perfil da presidência resumido a partir do currículo enviado. As demais sete posições permanecem como estrutura organizacional e serão preenchidas após confirmação dos respectivos integrantes."
     />
   ),
 });
