@@ -1,8 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { InstitutionalPage } from "../components/InstitutionalPage";
+import presidenciaPhoto from "@/assets/presidencia-retrato.jpg.asset.json";
 
 const board = [
-  { title: "Presidência", description: "Representação institucional e coordenação geral." },
+  { title: "Presidência", description: "Representação institucional e coordenação geral.", image: presidenciaPhoto.url },
   { title: "Vice-presidência", description: "Apoio à presidência e integração das áreas." },
   { title: "Secretaria-geral", description: "Organização documental, atas e comunicação institucional." },
   { title: "Diretoria financeira", description: "Planejamento, acompanhamento financeiro e prestação de contas." },
