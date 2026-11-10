@@ -1,6 +1,8 @@
 import logo from "@/assets/iceco-logo.png.asset.json";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
+import { useServerFn } from "@tanstack/react-start";
+import { enviarInscricao } from "@/lib/inscricoes.functions";
 import { ArrowRight, Menu, X, Music2, Trophy, Users, HeartHandshake, CalendarDays, Instagram, MapPin, Mail , ChevronRight } from "lucide-react";
 
 export const Route = createFileRoute("/")({ component: Home });
@@ -12,12 +14,17 @@ const nav = [
 
 function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const handleRegistration = (event: React.FormEvent<HTMLFormElement>) => {
+  const enviar = useServerFn(enviarInscricao);
+  const [status, setStatus] = useState<"idle" | "sending" | "ok" | "error">("idle");
+  const handleRegistration = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const form = new FormData(event.currentTarget);
-    const fields = [["Nome completo", form.get("nome")], ["Data de nascimento", form.get("nascimento")], ["Telefone/WhatsApp", form.get("telefone")], ["E-mail", form.get("email")], ["Área de interesse", form.get("interesse")], ["Mensagem", form.get("mensagem") || "Não informada"]];
-    const body = fields.map(([label, value]) => `${label}: ${value}`).join("\n");
-    window.location.href = `mailto:icecoocidental@gmail.com?subject=${encodeURIComponent("Nova inscrição - I.C.E.C.O.")}&body=${encodeURIComponent(body)}`;
+    const formEl = event.currentTarget;
+    const form = new FormData(formEl);
+    setStatus("sending");
+    try {
+      const res = await enviar({ data: { nome: String(form.get("nome") ?? ""), nascimento: String(form.get("nascimento") ?? ""), telefone: String(form.get("telefone") ?? ""), email: String(form.get("email") ?? ""), interesse: String(form.get("interesse") ?? ""), mensagem: String(form.get("mensagem") ?? "") } });
+      if (res.ok) { setStatus("ok"); formEl.reset(); } else setStatus("error");
+    } catch { setStatus("error"); }
   };
   return <main className="iceco-site">
     <header className="site-header">
@@ -58,7 +65,7 @@ function Home() {
     <section className="registration section" id="inscricoes">
       <div className="section-label"><span>07</span> INSCREVA-SE NO I.C.E.C.O.</div>
       <div className="registration-grid">
-        <div className="registration-copy"><h2>Seu próximo passo<br/>começa <em>aqui</em>.</h2><p>Preencha seus dados e conte qual atividade do Instituto desperta seu interesse. Sua inscrição será preparada para envio ao e-mail oficial do I.C.E.C.O.</p><p className="registration-email"><Mail size={17}/> icecoocidental@gmail.com</p></div>
+        <div className="registration-copy"><h2>Seu próximo passo<br/>começa <em>aqui</em>.</h2><p>Preencha seus dados e conte qual atividade do Instituto desperta seu interesse. Sua inscrição será enviada automaticamente ao I.C.E.C.O. e você receberá uma confirmação por e-mail.</p><p className="registration-email"><Mail size={17}/> icecoocidental@gmail.com</p></div>
         <form className="registration-form" onSubmit={handleRegistration}>
           <label>Nome completo<input name="nome" type="text" autoComplete="name" required placeholder="Digite seu nome completo"/></label>
           <div className="registration-fields"><label>Data de nascimento<input name="nascimento" type="date" required/></label><label>Telefone / WhatsApp<input name="telefone" type="tel" autoComplete="tel" required placeholder="(61) 99999-9999"/></label></div>
@@ -66,8 +73,9 @@ function Home() {
           <label>Área de interesse<select name="interesse" required defaultValue=""><option value="" disabled>Selecione uma atividade</option><option>Cultura e música</option><option>Bandas e fanfarras</option><option>Dança e teatro</option><option>Esporte e lazer</option><option>Formação e oficinas</option><option>Voluntariado</option><option>Outras atividades</option></select></label>
           <label>Mensagem (opcional)<textarea name="mensagem" rows={3} placeholder="Conte um pouco mais sobre seu interesse"/></label>
           <label className="registration-consent"><input type="checkbox" required/> Autorizo o uso destes dados para contato sobre esta inscrição.</label>
-          <button className="btn btn-gold registration-submit" type="submit">Preparar inscrição <ArrowRight size={17}/></button>
-          <p className="registration-hint">Ao continuar, seu aplicativo de e-mail será aberto com os dados preenchidos. Revise e toque em enviar para concluir a inscrição.</p>
+          <button className="btn btn-gold registration-submit" type="submit" disabled={status === "sending"}>{status === "sending" ? "Enviando..." : "Enviar inscrição"} <ArrowRight size={17}/></button>
+          {status === "ok" && <p className="registration-hint" role="status">✅ Inscrição enviada com sucesso! Verifique seu e-mail para a confirmação.</p>}
+          {status === "error" && <p className="registration-hint" role="alert">❌ Não foi possível enviar sua inscrição. Tente novamente em instantes ou escreva para icecoocidental@gmail.com.</p>}
         </form>
       </div>
     </section>
