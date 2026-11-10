@@ -28,3 +28,4 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+- Registration form submits to a server function that stores the row (service role) then emails via the Resend gateway; never send email or hold keys in browser code.
