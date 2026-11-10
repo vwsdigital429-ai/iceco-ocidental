@@ -7,7 +7,7 @@ export const Route = createFileRoute("/")({ component: Home });
 
 const nav = [
   ["Início", "#inicio"], ["Quem somos", "#quem-somos"], ["Cultura", "#cultura"],
-  ["Esporte", "#esporte"], ["Diretoria", "/diretoria"], ["Eventos", "#eventos"], ["Galeria", "#galeria"]
+  ["Esporte", "#esporte"], ["Diretoria", "/diretoria"], ["Eventos", "#eventos"], ["Galeria", "#galeria"], ["Inscrições", "#inscricoes"]
 ];
 
 function Home() {
@@ -71,7 +71,7 @@ function Home() {
         </form>
       </div>
     </section>
-    <section className="contact section" id="contato"><div className="contact-copy"><div className="section-label"><span>06</span> CAMINHE COM A GENTE</div><h2>Faça parte<br/>dessa <em>história</em>.</h2><p>Seja voluntário, participe das atividades ou entre em contato para conhecer as formas de apoiar o I.C.E.C.O.</p></div><div className="contact-card"><h3>Vamos conversar?</h3><a href="mailto:icecoocidental@gmail.com?subject=Inscri%C3%A7%C3%A3o%20no%20I.C.E.C.O."><Mail/> icecoocidental@gmail.com</a><a href="https://www.instagram.com/icecoocidental/" target="_blank" rel="noopener noreferrer"><Instagram/> Instagram oficial @icecoocidental</a><span><MapPin/> Cidade Ocidental — GO</span><a className="btn btn-gold" href="mailto:icecoocidental@gmail.com?subject=Inscri%C3%A7%C3%A3o%20no%20I.C.E.C.O.">Enviar inscrição por e-mail <ArrowRight size={17}/></a></div></section>
+    <section className="contact section" id="contato"><div className="contact-copy"><div className="section-label"><span>06</span> CAMINHE COM A GENTE</div><h2>Faça parte<br/>dessa <em>história</em>.</h2><p>Seja voluntário, participe das atividades ou entre em contato para conhecer as formas de apoiar o I.C.E.C.O.</p></div><div className="contact-card"><h3>Vamos conversar?</h3><a href="mailto:icecoocidental@gmail.com?subject=Inscri%C3%A7%C3%A3o%20no%20I.C.E.C.O."><Mail/> icecoocidental@gmail.com</a><a href="https://www.instagram.com/icecoocidental/" target="_blank" rel="noopener noreferrer"><Instagram/> Instagram oficial @icecoocidental</a><span><MapPin/> Cidade Ocidental — GO</span><a className="btn btn-gold" href="#inscricoes">Fazer inscrição <ArrowRight size={17}/></a></div></section>
 
     <footer className="footer"><a className="brand footer-brand" href="#inicio"><img className="brand-logo" src={logo.url} alt="Logo I.C.E.C.O." /><span><b>I.C.E.C.O.</b><small>Instituto Cultural e Esportivo<br/>de Cidade Ocidental</small></span></a><p>Cultura, esporte e cidadania transformando vidas.</p><span>© 2026 I.C.E.C.O. · Cidade Ocidental, GO</span><a href="https://www.instagram.com/icecoocidental/" target="_blank" rel="noopener noreferrer" aria-label="Instagram oficial do I.C.E.C.O."><Instagram size={18}/> @icecoocidental</a><a href="#inicio">Voltar ao topo ↑</a></footer>
   </main>;
