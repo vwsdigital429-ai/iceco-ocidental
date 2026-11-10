@@ -50,3 +50,22 @@
 
 @media(max-width:700px){.subpage .nav-links.open{display:flex}}
 .brand-logo{width:46px;height:46px;object-fit:contain;border-radius:8px;background:#fff;padding:3px}
+
+
+/* Formulário de inscrição I.C.E.C.O. */
+.registration{background:#eef2f4}
+.registration-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:7vw;align-items:start;margin-top:38px}
+.registration-copy h2{font-size:clamp(38px,5vw,58px);line-height:1.08;letter-spacing:-.045em;color:#082c4b;margin:0 0 22px}
+.registration-copy h2 em{color:#c18a32;font-family:Georgia,serif;font-weight:400}
+.registration-copy>p{font-size:14px;line-height:1.9;color:#60717e}
+.registration-email{display:flex;align-items:center;gap:10px;color:#07518a!important;font-weight:700}
+.registration-form{background:#fff;padding:clamp(22px,4vw,38px);display:flex;flex-direction:column;gap:17px;box-shadow:0 18px 50px -35px #082c4b66}
+.registration-form label{display:flex;flex-direction:column;gap:8px;color:#173b56;font-size:12px;font-weight:700}
+.registration-form input:not([type=checkbox]),.registration-form select,.registration-form textarea{width:100%;border:1px solid #d6dfe5;border-radius:4px;padding:13px 14px;background:#fbfcfd;color:#173b56;font:inherit;font-size:13px;outline:none}
+.registration-form input:focus,.registration-form select:focus,.registration-form textarea:focus{border-color:#07518a;box-shadow:0 0 0 3px #07518a14}
+.registration-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.registration-form .registration-consent{display:flex;flex-direction:row;align-items:flex-start;gap:10px;font-weight:500;line-height:1.6}
+.registration-consent input{margin-top:2px;accent-color:#07518a}
+.registration-submit{border:0;cursor:pointer;justify-content:center;gap:10px}
+.registration-hint{font-size:11px;line-height:1.6;color:#71818c;margin:0}
+@media(max-width:700px){.registration-grid{grid-template-columns:1fr;gap:28px}.registration-fields{grid-template-columns:1fr}.registration-form{padding:22px}}
