@@ -12,12 +12,19 @@ const nav = [
 
 function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const handleRegistration = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    const fields = [["Nome completo", form.get("nome")], ["Data de nascimento", form.get("nascimento")], ["Telefone/WhatsApp", form.get("telefone")], ["E-mail", form.get("email")], ["Área de interesse", form.get("interesse")], ["Mensagem", form.get("mensagem") || "Não informada"]];
+    const body = fields.map(([label, value]) => `${label}: ${value}`).join("\n");
+    window.location.href = `mailto:icecoocidental@gmail.com?subject=${encodeURIComponent("Nova inscrição - I.C.E.C.O.")}&body=${encodeURIComponent(body)}`;
+  };
   return <main className="iceco-site">
     <header className="site-header">
       <a className="brand" href="#inicio" aria-label="I.C.E.C.O. início"><img className="brand-logo" src={logo.url} alt="Logo I.C.E.C.O." /><span><b>I.C.E.C.O.</b><small>Instituto Cultural e Esportivo<br/>de Cidade Ocidental</small></span></a>
       <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Abrir menu">{menuOpen ? <X/> : <Menu/>}</button>
       <nav className={menuOpen ? "nav-links open" : "nav-links"}>{nav.map(([label,href])=><a key={href} href={href} onClick={()=>setMenuOpen(false)}>{label}</a>)}<a className="nav-instagram" href="https://www.instagram.com/icecoocidental/" target="_blank" rel="noopener noreferrer" onClick={()=>setMenuOpen(false)}><Instagram size={15}/> Instagram</a></nav>
-      <a className="header-cta" href="#contato">Faça parte <ArrowRight size={16}/></a>
+      <a className="header-cta" href="#inscricoes">Inscreva-se <ArrowRight size={16}/></a>
     </header>
 
     <section className="hero" id="inicio">
@@ -48,6 +55,22 @@ function Home() {
 
     <section className="gallery section" id="galeria"><div className="section-label"><span>05</span> NOSSOS MOMENTOS</div><div className="gallery-heading"><h2>Histórias em<br/><em>movimento</em>.</h2><p>Registros de uma comunidade que aprende, celebra e cresce junto.</p></div><div className="gallery-grid"><div className="gallery-tile tile-one"><Music2/><span>ARTE E CULTURA</span></div><div className="gallery-tile tile-two"><Trophy/><span>ESPORTE E LAZER</span></div><div className="gallery-tile tile-three"><Users/><span>COMUNIDADE</span></div><div className="gallery-tile tile-four"><HeartHandshake/><span>INCLUSÃO SOCIAL</span></div></div></section>
 
+    <section className="registration section" id="inscricoes">
+      <div className="section-label"><span>07</span> INSCREVA-SE NO I.C.E.C.O.</div>
+      <div className="registration-grid">
+        <div className="registration-copy"><h2>Seu próximo passo<br/>começa <em>aqui</em>.</h2><p>Preencha seus dados e conte qual atividade do Instituto desperta seu interesse. Sua inscrição será preparada para envio ao e-mail oficial do I.C.E.C.O.</p><p className="registration-email"><Mail size={17}/> icecoocidental@gmail.com</p></div>
+        <form className="registration-form" onSubmit={handleRegistration}>
+          <label>Nome completo<input name="nome" type="text" autoComplete="name" required placeholder="Digite seu nome completo"/></label>
+          <div className="registration-fields"><label>Data de nascimento<input name="nascimento" type="date" required/></label><label>Telefone / WhatsApp<input name="telefone" type="tel" autoComplete="tel" required placeholder="(61) 99999-9999"/></label></div>
+          <label>E-mail<input name="email" type="email" autoComplete="email" required placeholder="seuemail@exemplo.com"/></label>
+          <label>Área de interesse<select name="interesse" required defaultValue=""><option value="" disabled>Selecione uma atividade</option><option>Cultura e música</option><option>Bandas e fanfarras</option><option>Dança e teatro</option><option>Esporte e lazer</option><option>Formação e oficinas</option><option>Voluntariado</option><option>Outras atividades</option></select></label>
+          <label>Mensagem (opcional)<textarea name="mensagem" rows={3} placeholder="Conte um pouco mais sobre seu interesse"/></label>
+          <label className="registration-consent"><input type="checkbox" required/> Autorizo o uso destes dados para contato sobre esta inscrição.</label>
+          <button className="btn btn-gold registration-submit" type="submit">Preparar inscrição <ArrowRight size={17}/></button>
+          <p className="registration-hint">Ao continuar, seu aplicativo de e-mail será aberto com os dados preenchidos. Revise e toque em enviar para concluir a inscrição.</p>
+        </form>
+      </div>
+    </section>
     <section className="contact section" id="contato"><div className="contact-copy"><div className="section-label"><span>06</span> CAMINHE COM A GENTE</div><h2>Faça parte<br/>dessa <em>história</em>.</h2><p>Seja voluntário, participe das atividades ou entre em contato para conhecer as formas de apoiar o I.C.E.C.O.</p></div><div className="contact-card"><h3>Vamos conversar?</h3><a href="mailto:icecoocidental@gmail.com?subject=Inscri%C3%A7%C3%A3o%20no%20I.C.E.C.O."><Mail/> icecoocidental@gmail.com</a><a href="https://www.instagram.com/icecoocidental/" target="_blank" rel="noopener noreferrer"><Instagram/> Instagram oficial @icecoocidental</a><span><MapPin/> Cidade Ocidental — GO</span><a className="btn btn-gold" href="mailto:icecoocidental@gmail.com?subject=Inscri%C3%A7%C3%A3o%20no%20I.C.E.C.O.">Enviar inscrição por e-mail <ArrowRight size={17}/></a></div></section>
 
     <footer className="footer"><a className="brand footer-brand" href="#inicio"><img className="brand-logo" src={logo.url} alt="Logo I.C.E.C.O." /><span><b>I.C.E.C.O.</b><small>Instituto Cultural e Esportivo<br/>de Cidade Ocidental</small></span></a><p>Cultura, esporte e cidadania transformando vidas.</p><span>© 2026 I.C.E.C.O. · Cidade Ocidental, GO</span><a href="https://www.instagram.com/icecoocidental/" target="_blank" rel="noopener noreferrer" aria-label="Instagram oficial do I.C.E.C.O."><Instagram size={18}/> @icecoocidental</a><a href="#inicio">Voltar ao topo ↑</a></footer>
