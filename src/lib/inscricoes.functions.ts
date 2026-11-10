@@ -3,8 +3,8 @@ import { z } from "zod";
 
 const GATEWAY_URL = "https://connector-gateway.lovable.dev/resend";
 const ADMIN_EMAIL = "icecoocidental@gmail.com";
-// Troque para um endereço do seu domínio verificado no Resend (ex.: "I.C.E.C.O. <inscricoes@seudominio.com.br>")
-const FROM = "I.C.E.C.O. <onboarding@resend.dev>";
+
+const FROM = "I.C.E.C.O. – Instituto Cultural e Esportivo de Cidade Ocidental <inscricoes@icecoocidental.com.br>";
 
 const schema = z.object({
   nome: z.string().trim().min(2).max(120),
@@ -69,7 +69,7 @@ export const enviarInscricao = createServerFn({ method: "POST" })
       await sendEmail({
         from: FROM,
         to: [ADMIN_EMAIL],
-        reply_to: data.email,
+        reply_to: ADMIN_EMAIL,
         subject: `Nova inscrição - ${data.nome}`,
         html: `<div style="font-family:Arial,sans-serif"><h2>Nova inscrição no I.C.E.C.O.</h2><table>${tabela}</table></div>`,
         text: linhas.map(([k, v]) => `${k}: ${v}`).join("\n"),
