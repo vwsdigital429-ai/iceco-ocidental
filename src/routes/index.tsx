@@ -1,8 +1,5 @@
 import logo from "@/assets/iceco-logo.png.asset.json";
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
-import { useServerFn } from "@tanstack/react-start";
-import { enviarInscricao } from "@/lib/inscricoes.functions";
 import { ArrowRight, Menu, X, Music2, Trophy, Users, HeartHandshake, CalendarDays, Instagram, MapPin, Mail , ChevronRight } from "lucide-react";
 
 export const Route = createFileRoute("/")({ component: Home });
@@ -14,18 +11,6 @@ const nav = [
 
 function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const enviar = useServerFn(enviarInscricao);
-  const [status, setStatus] = useState<"idle" | "sending" | "ok" | "error">("idle");
-  const handleRegistration = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const formEl = event.currentTarget;
-    const form = new FormData(formEl);
-    setStatus("sending");
-    try {
-      const res = await enviar({ data: { nome: String(form.get("nome") ?? ""), nascimento: String(form.get("nascimento") ?? ""), telefone: String(form.get("telefone") ?? ""), email: String(form.get("email") ?? ""), interesse: String(form.get("interesse") ?? ""), mensagem: String(form.get("mensagem") ?? "") } });
-      if (res.ok) { setStatus("ok"); formEl.reset(); } else setStatus("error");
-    } catch { setStatus("error"); }
-  };
   return <main className="iceco-site">
     <header className="site-header">
       <a className="brand" href="#inicio" aria-label="I.C.E.C.O. início"><img className="brand-logo" src={logo.url} alt="Logo I.C.E.C.O." /><span><b>I.C.E.C.O.</b><small>Instituto Cultural e Esportivo<br/>de Cidade Ocidental</small></span></a>
@@ -65,21 +50,13 @@ function Home() {
     <section className="registration section" id="inscricoes">
       <div className="section-label"><span>07</span> INSCREVA-SE NO I.C.E.C.O.</div>
       <div className="registration-grid">
-        <div className="registration-copy"><h2>Seu próximo passo<br/>começa <em>aqui</em>.</h2><p>Preencha seus dados e conte qual atividade do Instituto desperta seu interesse. Sua inscrição será enviada automaticamente ao I.C.E.C.O. e você receberá uma confirmação por e-mail.</p><p className="registration-email"><Mail size={17}/> icecoocidental@gmail.com</p></div>
-        <form className="registration-form" onSubmit={handleRegistration}>
-          <label>Nome completo<input name="nome" type="text" autoComplete="name" required placeholder="Digite seu nome completo"/></label>
-          <div className="registration-fields"><label>Data de nascimento<input name="nascimento" type="date" required/></label><label>Telefone / WhatsApp<input name="telefone" type="tel" autoComplete="tel" required placeholder="(61) 99999-9999"/></label></div>
-          <label>E-mail<input name="email" type="email" autoComplete="email" required placeholder="seuemail@exemplo.com"/></label>
-          <label>Área de interesse<select name="interesse" required defaultValue=""><option value="" disabled>Selecione uma atividade</option><option>Cultura e música</option><option>Bandas e fanfarras</option><option>Dança e teatro</option><option>Esporte e lazer</option><option>Formação e oficinas</option><option>Voluntariado</option><option>Outras atividades</option></select></label>
-          <label>Mensagem (opcional)<textarea name="mensagem" rows={3} placeholder="Conte um pouco mais sobre seu interesse"/></label>
-          <label className="registration-consent"><input type="checkbox" required/> Autorizo o uso destes dados para contato sobre esta inscrição.</label>
-          <button className="btn btn-gold registration-submit" type="submit" disabled={status === "sending"}>{status === "sending" ? "Enviando..." : "Enviar inscrição"} <ArrowRight size={17}/></button>
-          {status === "ok" && <p className="registration-hint" role="status">✅ Inscrição enviada com sucesso! Verifique seu e-mail para a confirmação.</p>}
-          {status === "error" && <p className="registration-hint" role="alert">❌ Não foi possível enviar sua inscrição. Tente novamente em instantes ou escreva para icecoocidental@gmail.com.</p>}
-        </form>
+        <div className="registration-copy"><h2>Seu próximo passo<br/>começa <em>aqui</em>.</h2><p>Quer participar das atividades do Instituto? Fale com nossa equipe pelo WhatsApp e faça sua inscrição.</p></div>
+        <div className="registration-form">
+          <a className="btn btn-gold registration-submit" href="https://wa.me/556191036514?text=Ol%C3%A1!%20Quero%20fazer%20minha%20inscri%C3%A7%C3%A3o%20no%20I.C.E.C.O." target="_blank" rel="noopener noreferrer">Faça a sua inscrição aqui! <ArrowRight size={17}/></a>
+        </div>
       </div>
     </section>
-    <section className="contact section" id="contato"><div className="contact-copy"><div className="section-label"><span>06</span> CAMINHE COM A GENTE</div><h2>Faça parte<br/>dessa <em>história</em>.</h2><p>Seja voluntário, participe das atividades ou entre em contato para conhecer as formas de apoiar o I.C.E.C.O.</p></div><div className="contact-card"><h3>Vamos conversar?</h3><a href="mailto:icecoocidental@gmail.com?subject=Inscri%C3%A7%C3%A3o%20no%20I.C.E.C.O."><Mail/> icecoocidental@gmail.com</a><a href="https://www.instagram.com/icecoocidental/" target="_blank" rel="noopener noreferrer"><Instagram/> Instagram oficial @icecoocidental</a><span><MapPin/> Cidade Ocidental — GO</span><a className="btn btn-gold" href="#inscricoes">Fazer inscrição <ArrowRight size={17}/></a></div></section>
+    <section className="contact section" id="contato"><div className="contact-copy"><div className="section-label"><span>06</span> CAMINHE COM A GENTE</div><h2>Faça parte<br/>dessa <em>história</em>.</h2><p>Seja voluntário, participe das atividades ou entre em contato para conhecer as formas de apoiar o I.C.E.C.O.</p></div><div className="contact-card"><h3>Vamos conversar?</h3><a href="mailto:icecoocidental@gmail.com?subject=Inscri%C3%A7%C3%A3o%20no%20I.C.E.C.O."><Mail/> icecoocidental@gmail.com</a><a href="https://www.instagram.com/icecoocidental/" target="_blank" rel="noopener noreferrer"><Instagram/> Instagram oficial @icecoocidental</a><span><MapPin/> Cidade Ocidental — GO</span><a className="btn btn-gold" href="https://wa.me/556191036514?text=Ol%C3%A1!%20Quero%20fazer%20minha%20inscri%C3%A7%C3%A3o%20no%20I.C.E.C.O." target="_blank" rel="noopener noreferrer">Faça a sua inscrição aqui! <ArrowRight size={17}/></a></div></section>
 
     <footer className="footer"><a className="brand footer-brand" href="#inicio"><img className="brand-logo" src={logo.url} alt="Logo I.C.E.C.O." /><span><b>I.C.E.C.O.</b><small>Instituto Cultural e Esportivo<br/>de Cidade Ocidental</small></span></a><p>Cultura, esporte e cidadania transformando vidas.</p><span>© 2026 I.C.E.C.O. · Cidade Ocidental, GO</span><a href="https://www.instagram.com/icecoocidental/" target="_blank" rel="noopener noreferrer" aria-label="Instagram oficial do I.C.E.C.O."><Instagram size={18}/> @icecoocidental</a><a href="#inicio">Voltar ao topo ↑</a></footer>
   </main>;
