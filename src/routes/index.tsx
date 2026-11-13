@@ -1,5 +1,6 @@
 import logo from "@/assets/iceco-logo.png.asset.json";
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
 import { ArrowRight, Menu, X, Music2, Trophy, Users, HeartHandshake, CalendarDays, Instagram, MapPin, Mail , ChevronRight } from "lucide-react";
 
 export const Route = createFileRoute("/")({ component: Home });
