@@ -5,7 +5,7 @@ import { ArrowRight, Menu, X, Music2, Trophy, Users, HeartHandshake, CalendarDay
 
 export const Route = createFileRoute("/")({ component: Home });
 
-const nav = [
+const nav: { label: string; href?: string; items?: [string, string][] }[] = [
   { label: "Início", href: "#inicio" },
   { label: "O I.C.E.C.O.", items: [["Quem somos", "/quem-somos"], ["Diretoria", "/diretoria"], ["10 anos de história", "/quem-somos#10-anos"]] },
   { label: "Cultura", items: [["Música", "/cultura#musica"], ["Fanfarra Jorge Amado", "/cultura#fanfarra"], ["Artistas", "/cultura#artistas"], ["Teatro", "/cultura#teatro"]] },
