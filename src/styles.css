@@ -69,3 +69,16 @@
 .registration-submit{border:0;cursor:pointer;justify-content:center;gap:10px}
 .registration-hint{font-size:11px;line-height:1.6;color:#71818c;margin:0}
 @media(max-width:700px){.registration-grid{grid-template-columns:1fr;gap:28px}.registration-fields{grid-template-columns:1fr}.registration-form{padding:22px}}
+
+
+/* Menu institucional com subcategorias do site de origem */
+.nav-dropdown{position:relative;font-size:12px;font-weight:700;color:#536474;cursor:pointer}
+.nav-dropdown summary{list-style:none;display:flex;align-items:center;gap:6px;padding:8px 0}
+.nav-dropdown summary::-webkit-details-marker{display:none}
+.nav-dropdown summary:after{content:"▾";font-size:10px;color:#b67a1c}
+.nav-submenu{display:none;position:absolute;top:100%;left:-16px;min-width:205px;padding:10px;background:#fff;box-shadow:0 14px 32px #092b4420;border-top:3px solid #efb34e;z-index:30}
+.nav-dropdown[open] .nav-submenu{display:flex;flex-direction:column;gap:2px}
+.nav-submenu a{display:block!important;padding:9px 10px!important;font-size:11px!important;white-space:nowrap;color:#536474}
+.nav-submenu a:hover{background:#f2f4f4}
+@media(min-width:701px){.nav-dropdown:hover .nav-submenu{display:flex;flex-direction:column;gap:2px}.nav-dropdown:hover summary{color:#07518a}}
+@media(max-width:700px){.nav-dropdown{width:100%;font-size:13px}.nav-dropdown summary{padding:7px 0}.nav-submenu{position:static;box-shadow:none;border-top:0;border-left:2px solid #efb34e;margin:4px 0 8px 5px;padding:4px 8px;min-width:0}.nav-submenu a{white-space:normal}.nav-dropdown[open] .nav-submenu{display:flex}}
