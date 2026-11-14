@@ -19,7 +19,8 @@ export const Route = createFileRoute("/quem-somos")({
       {title:"Cultura e Arte",description:"Fomento à produção musical, espetáculos artísticos, festivais e mostras. Desenvolvemos ensino de arte e cultura por meio de cursos, workshops e formação em música, dança, teatro, artes visuais e audiovisual."},
       {title:"Esporte e Lazer",description:"Incentivo e organização de atividades esportivas, paradesportivas, de lazer e iniciação esportiva, incluindo torneios, campeonatos e olimpíadas escolares, visando à inclusão social e à promoção da saúde."},
       {title:"Cidadania e Meio Ambiente",description:"Ações em defesa da qualidade de vida, proteção e regeneração do ecossistema, promoção do voluntariado e combate a todas as formas de preconceito e discriminação."},
-      {title:"Transparência e Independência",description:"Atuação orientada pelos princípios da legalidade, impessoalidade, moralidade, publicidade, economicidade e eficiência. Os recursos são reinvestidos na manutenção e no desenvolvimento dos programas, sem distribuição de excedentes operacionais."}
+      {title:"Transparência e Independência",description:"Atuação orientada pelos princípios da legalidade, impessoalidade, moralidade, publicidade, economicidade e eficiência. Os recursos são reinvestidos na manutenção e no desenvolvimento dos programas, sem distribuição de excedentes operacionais."},
+      {title:"10 anos de história",id:"10-anos",description:"Fundado em 22 de abril de 2016, o I.C.E.C.O. celebra uma década de atuação em cultura, esporte, educação e cidadania em Cidade Ocidental."}
     ]}
     note="O I.C.E.C.O. mantém independência de interesses lucrativos ou político-partidários e busca parcerias públicas e privadas, nacionais e internacionais, para ampliar o alcance de sua missão."
   />
