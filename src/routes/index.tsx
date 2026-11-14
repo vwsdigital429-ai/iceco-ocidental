@@ -6,8 +6,8 @@ import { ArrowRight, Menu, X, Music2, Trophy, Users, HeartHandshake, CalendarDay
 export const Route = createFileRoute("/")({ component: Home });
 
 const nav = [
-  ["Início", "#inicio"], ["Quem somos", "#quem-somos"], ["Cultura", "#cultura"],
-  ["Esporte", "#esporte"], ["Diretoria", "/diretoria"], ["Eventos", "#eventos"], ["Galeria", "#galeria"]
+  ["Início", "#inicio"], ["Quem somos", "/quem-somos"], ["Cultura", "/cultura"],
+  ["Esporte", "/esporte"], ["Diretoria", "/diretoria"], ["Eventos", "/eventos"], ["Galeria", "/galeria"]
 ];
 
 function Home() {
