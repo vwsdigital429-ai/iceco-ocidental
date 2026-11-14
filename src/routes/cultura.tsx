@@ -25,7 +25,10 @@ export const Route = createFileRoute("/cultura")({
       {title:"2019 · Cenário nacional",description:"Vice-campeã brasileira e campeã brasiliense. Há registro de título goiano neste ano, indicado no material de origem como informação a confirmar."},
       {title:"2022 a 2024 · Consolidação",description:"Novas conquistas goianas e brasilienses, incluindo os títulos de 2023 e 2024. Em 2023, a fanfarra também conquistou o Campeonato Brasileiro."},
       {title:"2025 · Bicampeonato Brasileiro",description:"Campeã Goiana, Campeã Brasiliense e Bicampeã Brasileira, em Amparo (SP), além de 2º lugar na 2ª Copa América Virtual."},
-      {title:"Formação musical",description:"Mais de 300 jovens atendidos ao longo da trajetória registrada até 2020, com música, convivência, responsabilidade e participação cultural."}
+      {title:"Formação musical",id:"musica",description:"Mais de 300 jovens atendidos ao longo da trajetória registrada até 2020, com música, convivência, responsabilidade e participação cultural."},
+      {title:"Fanfarra Jorge Amado",id:"fanfarra",description:"Corporação musical criada em 2013 pelo professor Rodrigo de Lima Silva, vinculada ao Colégio Estadual Jorge Amado e representante de Cidade Ocidental em apresentações e competições."},
+      {title:"Artistas",id:"artistas",description:"Espaço para apresentar artistas, músicos e talentos que participam das ações culturais do Instituto. Os perfis poderão ser acrescentados pela equipe."},
+      {title:"Teatro",id:"teatro",description:"Espaço destinado à divulgação de atividades, oficinas, apresentações e projetos de teatro promovidos ou apoiados pelo Instituto."}
     ]}
     note="O material de origem apresenta um registro goiano de 2019 como informação a confirmar por certificado antes de alterar a contagem oficial de títulos. A galeria de fotos e vídeos será preenchida posteriormente no Lovable."
   />
