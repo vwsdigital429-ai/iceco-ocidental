@@ -9,7 +9,7 @@ const nav: {label:string;href?:string;items?:[string,string][]}[]=[
  {label:"Cultura",items:[["Música","/cultura#musica"],["Fanfarra Jorge Amado","/cultura#fanfarra"],["Artistas","/cultura#artistas"],["Teatro","/cultura#teatro"]]},
  {label:"Esporte",items:[["Vôlei","/esporte#volei"],["Handebol","/esporte#handebol"],["Futsal","/esporte#futsal"],["Futebol de 7","/esporte#futebol-de-7"],["Futebol de campo","/esporte#futebol-de-campo"],["Vôlei de praia","/esporte#volei-de-praia"],["Basquetebol","/esporte#basquetebol"],["Filiados","/esporte#filiados"]]},
  {label:"Galeria",href:"/galeria"},{label:"Eventos",href:"/eventos"},{label:"Contato",href:"/#contato"}
-] as const;
+];
 const icons={cultura:Music2,esporte:Trophy,social:HeartHandshake,diretoria:Users,eventos:CalendarDays,galeria:Images,quem:Landmark};
 
 export function InstitutionalPage({number,eyebrow,title,highlight,intro,paragraphs,items=[],note,kind="quem"}:{
