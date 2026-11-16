@@ -121,6 +121,62 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
+  useEffect(() => {
+    if (typeof window === "undefined" || !("IntersectionObserver" in window)) return;
+
+    const revealTargets = [
+      ".iceco-site > section",
+      ".iceco-site .pillar-card",
+      ".iceco-site .board-panel",
+      ".iceco-site .event-feature",
+      ".iceco-site .gallery-tile",
+      ".iceco-site .contact-card",
+      ".iceco-site .subpage-card",
+      ".iceco-site .subpage-note",
+      ".iceco-site .subpage-hero",
+    ].join(", ");
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
+    );
+
+    const observeTargets = (node: ParentNode = document) => {
+      node.querySelectorAll(revealTargets).forEach((element) => {
+        if (element.classList.contains("scroll-reveal")) return;
+        element.classList.add("scroll-reveal");
+        observer.observe(element);
+      });
+    };
+
+    observeTargets();
+    const mutations = new MutationObserver((records) => {
+      records.forEach((record) => {
+        record.addedNodes.forEach((node) => {
+          if (node instanceof HTMLElement) {
+            if (node.matches(revealTargets)) {
+              node.classList.add("scroll-reveal");
+              observer.observe(node);
+            }
+            observeTargets(node);
+          }
+        });
+      });
+    });
+    mutations.observe(document.body, { childList: true, subtree: true });
+
+    return () => {
+      mutations.disconnect();
+      observer.disconnect();
+    };
+  }, []);
+
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
