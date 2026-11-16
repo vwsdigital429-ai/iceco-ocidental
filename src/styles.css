@@ -82,3 +82,29 @@
 .nav-submenu a:hover{background:#f2f4f4}
 @media(min-width:701px){.nav-dropdown:hover .nav-submenu{display:flex;flex-direction:column;gap:2px}.nav-dropdown:hover summary{color:#07518a}}
 @media(max-width:700px){.nav-dropdown{width:100%;font-size:13px}.nav-dropdown summary{padding:7px 0}.nav-submenu{position:static;box-shadow:none;border-top:0;border-left:2px solid #efb34e;margin:4px 0 8px 5px;padding:4px 8px;min-width:0}.nav-submenu a{white-space:normal}.nav-dropdown[open] .nav-submenu{display:flex}}
+
+
+/* Animações de entrada ao rolar a página — duração de 1,5 segundo */
+.iceco-site .scroll-reveal {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition: opacity 1.5s ease, transform 1.5s cubic-bezier(.2,.7,.2,1);
+  will-change: opacity, transform;
+}
+.iceco-site .scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+.iceco-site .nav-links a,
+.iceco-site .nav-dropdown summary {
+  transition: color 1.5s ease, background-color 1.5s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .iceco-site .scroll-reveal,
+  .iceco-site .nav-links a,
+  .iceco-site .nav-dropdown summary {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
