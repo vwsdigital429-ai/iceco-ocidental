@@ -108,3 +108,63 @@
     opacity: 1 !important;
   }
 }
+
+
+/* Entrada institucional de 1,5s — azul-marinho, azul ICECO e dourado */
+@keyframes iceco-page-entry {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+    filter: saturate(.82);
+  }
+  65% {
+    opacity: 1;
+    filter: saturate(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: saturate(1);
+  }
+}
+@keyframes iceco-gold-glint {
+  0% { opacity: 0; transform: translateX(-18px) scaleX(.35); }
+  35% { opacity: .9; }
+  100% { opacity: 0; transform: translateX(0) scaleX(1); }
+}
+.iceco-site {
+  animation: iceco-page-entry 1.5s cubic-bezier(.2,.7,.2,1) both;
+}
+.iceco-site .hero-content,
+.iceco-site .subpage-hero > * {
+  animation: iceco-page-entry 1.5s cubic-bezier(.2,.7,.2,1) both;
+}
+.iceco-site .hero-kicker,
+.iceco-site .subpage-icon {
+  position: relative;
+}
+.iceco-site .hero-kicker::after,
+.iceco-site .subpage-icon::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -9px;
+  width: 72px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #efb34e, #07518a, transparent);
+  transform-origin: left center;
+  animation: iceco-gold-glint 1.5s ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .iceco-site,
+  .iceco-site .hero-content,
+  .iceco-site .subpage-hero > *,
+  .iceco-site .hero-kicker::after,
+  .iceco-site .subpage-icon::after {
+    animation: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
