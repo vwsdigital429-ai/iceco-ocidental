@@ -241,3 +241,20 @@
 }
 
 @media (prefers-reduced-motion: reduce) { .intro-splash { display: none; } }
+
+
+/* Espaço reservado para a fotografia da primeira tesoureira */
+.subpage-card-photo.photo-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 250px;
+  padding: 20px;
+  border: 1px dashed #9aabb8;
+  background: linear-gradient(145deg, #eef2f4, #e2e9ee);
+  color: #526b7d;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
