@@ -168,3 +168,25 @@
     transform: none !important;
   }
 }
+
+/* Intro splash */
+:root { --intro-blue: oklch(.32 .12 262); --intro-orange: oklch(.7 .18 50); --intro-bg: oklch(.985 .005 250); }
+.intro-splash { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; background: var(--intro-bg); overflow: hidden; animation: intro-out .6s ease-in 2.6s forwards; cursor: pointer; }
+.intro-panel { position: absolute; top: 0; bottom: 0; width: 50%; }
+.intro-panel-blue { left: 0; background: var(--intro-blue); clip-path: polygon(0 0, 100% 0, 80% 100%, 0 100%); animation: intro-panel-l 2.2s cubic-bezier(.7,0,.2,1) forwards; }
+.intro-panel-orange { right: 0; background: var(--intro-orange); clip-path: polygon(20% 0, 100% 0, 100% 100%, 0 100%); animation: intro-panel-r 2.2s cubic-bezier(.7,0,.2,1) forwards; }
+.intro-figures { position: absolute; width: min(60vw, 320px); top: 50%; left: 50%; transform: translate(-50%, -70%); }
+.intro-fig { opacity: 0; }
+.intro-fig-blue { fill: var(--intro-blue); animation: intro-fig-l 1s cubic-bezier(.2,.8,.2,1) .9s forwards; }
+.intro-fig-orange { fill: var(--intro-orange); animation: intro-fig-r 1s cubic-bezier(.2,.8,.2,1) .9s forwards; }
+.intro-brand { position: relative; display: flex; flex-direction: column; align-items: center; gap: .4rem; margin-top: 12rem; opacity: 0; animation: intro-brand .8s ease-out 1.6s forwards; color: var(--intro-blue); text-align: center; }
+.intro-brand img { width: 72px; height: 72px; object-fit: contain; }
+.intro-brand b { font-size: 1.6rem; letter-spacing: .2em; }
+.intro-brand small { font-size: .75rem; letter-spacing: .25em; text-transform: uppercase; color: var(--intro-orange); }
+@keyframes intro-panel-l { 0%,30% { transform: translateX(0); } 100% { transform: translateX(-105%); } }
+@keyframes intro-panel-r { 0%,30% { transform: translateX(0); } 100% { transform: translateX(105%); } }
+@keyframes intro-fig-l { from { opacity: 0; transform: translateX(-60px) skewX(-10deg); } to { opacity: 1; transform: none; } }
+@keyframes intro-fig-r { from { opacity: 0; transform: translateX(60px) skewX(10deg); } to { opacity: 1; transform: none; } }
+@keyframes intro-brand { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes intro-out { to { opacity: 0; visibility: hidden; transform: scale(1.04); } }
+@media (prefers-reduced-motion: reduce) { .intro-splash { display: none; } }
