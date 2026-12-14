@@ -277,3 +277,14 @@
 .instagram-handle{font-size:12px;font-weight:800;color:#07518a}
 .instagram-feed-note{font-size:11px;color:#788894;line-height:1.7;margin-top:25px}
 @media(max-width:700px){.instagram-hero{padding:65px 7vw}.instagram-heading{align-items:flex-start;gap:15px}.instagram-icon{width:52px;height:52px}.instagram-heading h1{font-size:42px}.instagram-feed-section{padding:60px 7vw 75px}.instagram-feed-title{align-items:flex-start;flex-direction:column}.instagram-back{font-size:11px}}
+
+
+/* Feed do Instagram incorporado na página inicial, logo após a diretoria */
+.instagram-inline{background:#eef1f2}
+.instagram-inline-heading{display:flex;align-items:end;justify-content:space-between;gap:35px;margin:38px 0 42px}
+.instagram-inline-heading h2{font-size:clamp(38px,5vw,60px);line-height:1.08;letter-spacing:-.05em;margin:0;color:#082c4b}
+.instagram-inline-heading h2 em{font-family:'Playfair Display',serif;color:#c18a32}
+.instagram-inline-heading p{max-width:440px;color:#667785;font-size:14px;line-height:1.8;margin:18px 0 0}
+.instagram-inline-heading .btn{flex:none}
+.instagram-inline .elfsight-app-a67a1da3-0dc6-4979-8027-36aa1ebdc21c{width:100%;min-height:180px}
+@media(max-width:700px){.instagram-inline-heading{align-items:flex-start;flex-direction:column;gap:20px}.instagram-inline-heading h2{font-size:43px}}
