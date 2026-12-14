@@ -16,6 +16,7 @@ import { Route as EsporteRouteImport } from './routes/esporte'
 import { Route as EventosRouteImport } from './routes/eventos'
 import { Route as GaleriaRouteImport } from './routes/galeria'
 import { Route as QuemSomosRouteImport } from './routes/quem-somos'
+import { Route as InstagramRouteImport } from './routes/instagram'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -52,6 +53,11 @@ const QuemSomosRoute = QuemSomosRouteImport.update({
   path: '/quem-somos',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InstagramRoute = InstagramRouteImport.update({
+  id: '/instagram',
+  path: '/instagram',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -61,6 +67,7 @@ export interface FileRoutesByFullPath {
   '/eventos': typeof EventosRoute
   '/galeria': typeof GaleriaRoute
   '/quem-somos': typeof QuemSomosRoute
+  '/instagram': typeof InstagramRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -91,6 +98,7 @@ export interface FileRouteTypes {
     | '/eventos'
     | '/galeria'
     | '/quem-somos'
+    | '/instagram'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -119,6 +127,7 @@ export interface RootRouteChildren {
   EventosRoute: typeof EventosRoute
   GaleriaRoute: typeof GaleriaRoute
   QuemSomosRoute: typeof QuemSomosRoute
+  InstagramRoute: typeof InstagramRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -172,6 +181,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof QuemSomosRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/instagram': {
+      id: '/instagram'
+      path: '/instagram'
+      fullPath: '/instagram'
+      preLoaderRoute: typeof InstagramRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -183,6 +199,7 @@ const rootRouteChildren: RootRouteChildren = {
   EventosRoute: EventosRoute,
   GaleriaRoute: GaleriaRoute,
   QuemSomosRoute: QuemSomosRoute,
+  InstagramRoute: InstagramRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
