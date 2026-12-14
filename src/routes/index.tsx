@@ -11,11 +11,21 @@ const nav: { label: string; href?: string; items?: [string, string][] }[] = [
   { label: "O I.C.E.C.O.", items: [["Quem somos", "/quem-somos"], ["Diretoria", "/diretoria"], ["10 anos de história", "/quem-somos#10-anos"]] },
   { label: "Cultura", items: [["Música", "/cultura#musica"], ["Fanfarra Jorge Amado", "/cultura#fanfarra"], ["Artistas", "/cultura#artistas"], ["Teatro", "/cultura#teatro"]] },
   { label: "Esporte", items: [["Vôlei", "/esporte#volei"], ["Handebol", "/esporte#handebol"], ["Futsal", "/esporte#futsal"], ["Futebol de 7", "/esporte#futebol-de-7"], ["Futebol de campo", "/esporte#futebol-de-campo"], ["Vôlei de praia", "/esporte#volei-de-praia"], ["Basquetebol", "/esporte#basquetebol"], ["Filiados", "/esporte#filiados"]] },
-  { label: "Galeria", href: "/galeria" }, { label: "Eventos", href: "/eventos" }, { label: "Instagram", href: "/instagram" }, { label: "Contato", href: "#contato" }
+  { label: "Galeria", href: "/galeria" }, { label: "Eventos", href: "/eventos" }, { label: "Instagram", href: "#instagram" }, { label: "Contato", href: "#contato" }
 ];
 
 function Home() {
   const [menuOpen, setMenuOpen] = React.useState(false);
+  React.useEffect(() => {
+    const scriptId = "elfsight-platform-script";
+    if (!document.getElementById(scriptId)) {
+      const script = document.createElement("script");
+      script.id = scriptId;
+      script.src = "https://elfsightcdn.com/platform.js";
+      script.async = true;
+      document.body.appendChild(script);
+    }
+  }, []);
   return <><IntroSplash /><main className="iceco-site">
     <header className="site-header">
       <a className="brand" href="#inicio" aria-label="I.C.E.C.O. início"><img className="brand-logo" src={logo.url} alt="Logo I.C.E.C.O." /><span><b>I.C.E.C.O.</b><small>Instituto Cultural e Esportivo<br/>de Cidade Ocidental</small></span></a>
@@ -47,6 +57,12 @@ function Home() {
     <section className="quote-band"><div className="quote-mark">“</div><blockquote>Acreditamos no poder da cultura e do esporte para abrir caminhos, aproximar pessoas e construir um futuro com mais oportunidades.</blockquote><span>INSTITUTO CULTURAL E ESPORTIVO DE CIDADE OCIDENTAL</span></section>
 
     <section className="board section" id="diretoria"><div className="section-label"><span>03</span> QUEM FAZ ACONTECER</div><div className="section-heading"><h2>Uma equipe com<br/><em>compromisso</em>.</h2><p>Uma história construída coletivamente por pessoas que acreditam no potencial da nossa comunidade.</p></div><div className="board-panel"><Users size={34}/><div><h3>Diretoria I.C.E.C.O.</h3><p>Conheça as pessoas que dedicam seu trabalho à missão do Instituto. A relação completa de membros e seus perfis está no material institucional de origem.</p></div><a href="/diretoria" aria-label="Conheça a diretoria"><ArrowRight/></a></div></section>
+
+    <section className="instagram-inline section" id="instagram">
+      <div className="section-label"><span>04</span> ACOMPANHE O I.C.E.C.O.</div>
+      <div className="instagram-inline-heading"><div><h2>Nosso Instagram<br/><em>em movimento</em>.</h2><p>Acompanhe as publicações, os projetos e os momentos da nossa comunidade.</p></div><a className="btn btn-gold" href="https://www.instagram.com/icecoocidental/" target="_blank" rel="noopener noreferrer"><Instagram size={17}/> Seguir @icecoocidental <ArrowRight size={16}/></a></div>
+      <div className="elfsight-app-a67a1da3-0dc6-4979-8027-36aa1ebdc21c" data-elfsight-app-lazy></div>
+    </section>
 
     <section className="events section" id="eventos"><div className="section-label"><span>04</span> ACONTECE NO I.C.E.C.O.</div><div className="section-heading"><h2>Encontros que viram<br/><em>memórias</em>.</h2><p>Apresentações, festivais, atividades esportivas, oficinas e ações que movimentam Cidade Ocidental.</p></div><div className="event-feature"><div className="event-art"><CalendarDays size={54}/><span>AGENDA I.C.E.C.O.</span></div><div className="event-info"><span className="eyebrow">CULTURA · ESPORTE · COMUNIDADE</span><h3>Uma cidade em movimento.</h3><p>Acompanhe as iniciativas, participe das atividades e fique por dentro da programação do Instituto.</p><a className="btn btn-dark" href="#contato">Consulte a programação <ArrowRight size={17}/></a></div></div></section>
 
