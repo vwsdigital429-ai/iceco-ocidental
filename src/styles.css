@@ -258,3 +258,22 @@
   font-weight: 700;
   letter-spacing: .04em;
 }
+
+
+/* Página exclusiva do Instagram I.C.E.C.O. */
+.instagram-page{min-height:100vh;background:#f8f7f3}
+.instagram-back{display:inline-flex;align-items:center;gap:9px;color:#07518a;font-size:12px;font-weight:800}
+.instagram-hero{padding:76px 10vw 70px;background:linear-gradient(115deg,#062b49,#075087 70%,#0c426a);color:#fff}
+.instagram-hero .eyebrow{color:#efb34e}
+.instagram-heading{display:flex;align-items:center;gap:22px;margin:25px 0}
+.instagram-icon{width:66px;height:66px;display:grid;place-items:center;border-radius:50%;background:#efb34e;color:#082c4b;flex:none}
+.instagram-heading h1{font-size:clamp(42px,6vw,68px);line-height:1.05;letter-spacing:-.05em;margin:0}
+.instagram-heading h1 em{font-family:'Playfair Display',serif;color:#efb34e;font-weight:600}
+.instagram-heading p{color:#d2e0e9;font-size:14px;line-height:1.7;margin:13px 0 0}
+.instagram-feed-section{padding:75px 10vw 95px;min-height:430px}
+.instagram-feed-title{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:35px}
+.instagram-feed-title h2{font-size:clamp(34px,4vw,48px);color:#082c4b;margin:16px 0 0;letter-spacing:-.04em}
+.instagram-feed-title h2 em{font-family:'Playfair Display',serif;color:#c18a32}
+.instagram-handle{font-size:12px;font-weight:800;color:#07518a}
+.instagram-feed-note{font-size:11px;color:#788894;line-height:1.7;margin-top:25px}
+@media(max-width:700px){.instagram-hero{padding:65px 7vw}.instagram-heading{align-items:flex-start;gap:15px}.instagram-icon{width:52px;height:52px}.instagram-heading h1{font-size:42px}.instagram-feed-section{padding:60px 7vw 75px}.instagram-feed-title{align-items:flex-start;flex-direction:column}.instagram-back{font-size:11px}}
