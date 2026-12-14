@@ -11,7 +11,7 @@ const nav: { label: string; href?: string; items?: [string, string][] }[] = [
   { label: "O I.C.E.C.O.", items: [["Quem somos", "/quem-somos"], ["Diretoria", "/diretoria"], ["10 anos de história", "/quem-somos#10-anos"]] },
   { label: "Cultura", items: [["Música", "/cultura#musica"], ["Fanfarra Jorge Amado", "/cultura#fanfarra"], ["Artistas", "/cultura#artistas"], ["Teatro", "/cultura#teatro"]] },
   { label: "Esporte", items: [["Vôlei", "/esporte#volei"], ["Handebol", "/esporte#handebol"], ["Futsal", "/esporte#futsal"], ["Futebol de 7", "/esporte#futebol-de-7"], ["Futebol de campo", "/esporte#futebol-de-campo"], ["Vôlei de praia", "/esporte#volei-de-praia"], ["Basquetebol", "/esporte#basquetebol"], ["Filiados", "/esporte#filiados"]] },
-  { label: "Galeria", href: "/galeria" }, { label: "Eventos", href: "/eventos" }, { label: "Contato", href: "#contato" }
+  { label: "Galeria", href: "/galeria" }, { label: "Eventos", href: "/eventos" }, { label: "Instagram", href: "/instagram" }, { label: "Contato", href: "#contato" }
 ];
 
 function Home() {
@@ -20,7 +20,7 @@ function Home() {
     <header className="site-header">
       <a className="brand" href="#inicio" aria-label="I.C.E.C.O. início"><img className="brand-logo" src={logo.url} alt="Logo I.C.E.C.O." /><span><b>I.C.E.C.O.</b><small>Instituto Cultural e Esportivo<br/>de Cidade Ocidental</small></span></a>
       <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Abrir menu">{menuOpen ? <X/> : <Menu/>}</button>
-      <nav className={menuOpen ? "nav-links open" : "nav-links"}>{nav.map((item)=><React.Fragment key={item.label}>{item.items ? <details className="nav-dropdown"><summary>{item.label}</summary><div className="nav-submenu">{item.items.map(([label,href])=><a key={href} href={href} onClick={()=>setMenuOpen(false)}>{label}</a>)}</div></details> : <a href={item.href} onClick={()=>setMenuOpen(false)}>{item.label}</a>}</React.Fragment>)}<a className="nav-instagram" href="https://www.instagram.com/icecoocidental/" target="_blank" rel="noopener noreferrer" onClick={()=>setMenuOpen(false)}><Instagram size={15}/> Instagram</a></nav>
+      <nav className={menuOpen ? "nav-links open" : "nav-links"}>{nav.map((item)=><React.Fragment key={item.label}>{item.items ? <details className="nav-dropdown"><summary>{item.label}</summary><div className="nav-submenu">{item.items.map(([label,href])=><a key={href} href={href} onClick={()=>setMenuOpen(false)}>{label}</a>)}</div></details> : <a href={item.href} onClick={()=>setMenuOpen(false)}>{item.label}</a>}</React.Fragment>)}</nav>
       <a className="header-cta" href="https://wa.me/556191036514?text=Ol%C3%A1!%20Quero%20saber%20como%20participar%20do%20I.C.E.C.O.">Inscreva-se <ArrowRight size={16}/></a>
     </header>
 
